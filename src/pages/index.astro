@@ -1,0 +1,403 @@
+---
+import "../styles/global.css";
+
+const inputClass =
+  "min-h-12 w-full rounded-md border border-[#cbd8d6] bg-white px-3.5 py-3 font-medium text-[#101820] outline-none focus:border-teal-700 focus:ring-[3px] focus:ring-teal-300/30";
+const labelClass = "grid gap-2 font-extrabold text-[#101820]";
+const panelClass =
+  "border border-[#dbe4e2] bg-white/90 p-5 shadow-[0_18px_44px_rgba(16,24,32,0.12)] sm:p-8";
+const eyebrowClass =
+  "mb-3 text-xs font-extrabold uppercase tracking-normal text-teal-700";
+
+const featureOptions = [
+  {
+    id: "gallery",
+    label: "Image gallery",
+    hint: "A clean gallery for project photos, premises, portfolio work, or examples.",
+    min: 2,
+    max: 3
+  },
+  {
+    id: "category-gallery",
+    label: "Enhanced gallery with categories",
+    hint: "Filterable gallery sections for multiple services, locations, product ranges, or event types.",
+    min: 4,
+    max: 5
+  },
+  {
+    id: "contact-fields",
+    label: "Extra contact form fields",
+    hint: "Additional questions such as budget, preferred date, service type, or location.",
+    min: 1,
+    max: 2
+  },
+  {
+    id: "extra-pages",
+    label: "Extra regular content pages",
+    hint: "Additional text/image pages beyond the starter website.",
+    min: 1,
+    max: 2,
+    unit: "each",
+    quantity: true
+  },
+  {
+    id: "listing-page",
+    label: "Product or service listing page",
+    hint: "Displays products, menus, treatments, packages, rooms, or catalogue-style information. No checkout, cart, payments, Stripe, PayPal, bookings, or stock management included.",
+    min: 3,
+    max: 5
+  },
+  {
+    id: "blog",
+    label: "Blog or news setup",
+    hint: "A simple static blog/news section suitable for updates and SEO content.",
+    min: 4,
+    max: 6
+  },
+  {
+    id: "maps",
+    label: "Google Maps embed",
+    hint: "Useful for shops, salons, trades, venues, studios, and local service businesses.",
+    min: 1,
+    max: 1
+  },
+  {
+    id: "testimonials",
+    label: "Testimonials section",
+    hint: "A designed section for reviews, customer quotes, or client feedback.",
+    min: 1,
+    max: 2
+  }
+];
+
+const colourOptions = [
+  {
+    label: "Fresh",
+    value: "Fresh teal and coral",
+    swatch: "bg-[linear-gradient(90deg,#0f766e_0_33%,#f97316_33%_66%,#f8fafc_66%)]",
+    checked: true
+  },
+  {
+    label: "Classic",
+    value: "Classic black and gold",
+    swatch: "bg-[linear-gradient(90deg,#111827_0_33%,#d4af37_33%_66%,#ffffff_66%)]"
+  },
+  {
+    label: "Natural",
+    value: "Natural green",
+    swatch: "bg-[linear-gradient(90deg,#166534_0_33%,#84cc16_33%_66%,#f7fee7_66%)]"
+  },
+  {
+    label: "Warm",
+    value: "Warm and bold",
+    swatch: "bg-[linear-gradient(90deg,#be123c_0_33%,#f59e0b_33%_66%,#fff7ed_66%)]"
+  }
+];
+---
+
+<!doctype html>
+<html lang="en" class="bg-[#fbfaf6] text-[#101820]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hightower Web Studio helps small businesses plan affordable, professional websites with clear introductory estimates."
+    />
+    <title>Hightower Web Studio | Website Estimate</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="min-w-80 font-sans">
+    <main class="bg-[linear-gradient(180deg,rgba(15,118,110,0.08),transparent_520px),#fbfaf6]">
+      <section class="relative isolate grid min-h-[min(680px,92vh)] items-end overflow-hidden max-md:min-h-[640px]" aria-labelledby="page-title">
+        <img
+          class="absolute inset-0 -z-20 h-full w-full object-cover"
+          src="/assets/studio-workspace.png"
+          alt="A bright web design workspace with a laptop, notes, and colour swatches"
+        />
+        <div
+          class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,24,32,0.82)_0%,rgba(16,24,32,0.58)_44%,rgba(16,24,32,0.08)_100%),linear-gradient(0deg,rgba(16,24,32,0.58),transparent_48%)] max-md:bg-[linear-gradient(180deg,rgba(16,24,32,0.18),rgba(16,24,32,0.86)),linear-gradient(90deg,rgba(16,24,32,0.64),rgba(16,24,32,0.18))]"
+        ></div>
+        <div class="mx-auto w-full max-w-7xl px-5 py-20 text-white sm:px-6 sm:py-24 lg:px-10 md:pb-14">
+          <p class="mb-3 text-xs font-extrabold uppercase tracking-normal text-teal-300">Hightower Web Studio</p>
+          <h1 id="page-title" class="max-w-3xl text-[clamp(2.3rem,5vw,5.2rem)] font-extrabold leading-[1.02] tracking-normal">
+            Small business websites, planned with clear pricing from the start.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-white/90">
+            Choose the features you need and get an introductory estimate based on
+            £40 per hour. Your final quote will be confirmed after we discuss the
+            details together.
+          </p>
+        </div>
+      </section>
+
+      <section class="mx-auto grid w-full max-w-7xl gap-8 px-5 py-12 sm:px-6 lg:px-10 md:grid-cols-[0.85fr_1.15fr]" aria-labelledby="starter-title">
+        <div>
+          <p class={eyebrowClass}>Starter website</p>
+          <h2 id="starter-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+            Included as the base package
+          </h2>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          <li class="min-h-14 border border-[#dbe4e2] border-l-4 border-l-orange-500 bg-white/80 px-4 py-4 font-bold">
+            Home, About, Services, and Contact pages
+          </li>
+          <li class="min-h-14 border border-[#dbe4e2] border-l-4 border-l-orange-500 bg-white/80 px-4 py-4 font-bold">
+            Simple contact form
+          </li>
+          <li class="min-h-14 border border-[#dbe4e2] border-l-4 border-l-orange-500 bg-white/80 px-4 py-4 font-bold">
+            Mobile-friendly responsive layout
+          </li>
+          <li class="min-h-14 border border-[#dbe4e2] border-l-4 border-l-orange-500 bg-white/80 px-4 py-4 font-bold">
+            Basic SEO titles and descriptions
+          </li>
+          <li class="min-h-14 border border-[#dbe4e2] border-l-4 border-l-orange-500 bg-white/80 px-4 py-4 font-bold">
+            Supplied logo and brand colours added where available
+          </li>
+        </ul>
+      </section>
+
+      <form
+        class="mx-auto w-full max-w-7xl px-5 pb-[72px] sm:px-6 lg:px-10"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="estimated_hours" id="estimatedHoursField" value="10-14" />
+        <input type="hidden" name="estimated_price" id="estimatedPriceField" value="£400-£560" />
+        <input type="hidden" name="selected_features" id="selectedFeaturesField" value="Starter website only" />
+
+        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <section class={panelClass} aria-labelledby="details-title">
+            <div class="mb-6">
+              <p class={eyebrowClass}>Step 1</p>
+              <h2 id="details-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+                Your details
+              </h2>
+            </div>
+
+            <div class="grid gap-4">
+              <label class={labelClass}>
+                Name
+                <input class={inputClass} type="text" name="name" autocomplete="name" required />
+              </label>
+
+              <label class={labelClass}>
+                Business name
+                <input class={inputClass} type="text" name="business_name" autocomplete="organization" required />
+              </label>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class={labelClass}>
+                  Email
+                  <input class={inputClass} type="email" name="email" autocomplete="email" required />
+                </label>
+
+                <label class={labelClass}>
+                  Phone
+                  <input class={inputClass} type="tel" name="phone" autocomplete="tel" />
+                </label>
+              </div>
+
+              <label class={labelClass}>
+                Current website, if you have one
+                <input class={inputClass} type="url" name="current_website" placeholder="https://example.com" />
+              </label>
+
+              <label class={labelClass}>
+                Tell me a little about the project
+                <textarea
+                  class={`${inputClass} min-h-32 resize-y`}
+                  name="project_summary"
+                  rows="5"
+                  placeholder="What does your business do, and what should the website help people do?"
+                ></textarea>
+              </label>
+            </div>
+          </section>
+
+          <aside class="sticky top-5 border border-[#dbe4e2] border-t-[6px] border-t-teal-700 bg-white/90 p-7 shadow-[0_18px_44px_rgba(16,24,32,0.12)] max-lg:static" aria-labelledby="estimate-title">
+            <p class={eyebrowClass}>Live guide</p>
+            <h2 id="estimate-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+              Estimated range
+            </h2>
+            <p class="mt-5 text-4xl font-black leading-none text-rose-700" id="priceRange">£400-£560</p>
+            <p class="mt-1 mb-5 font-extrabold text-[#101820]"><span id="hourRange">10-14</span> hours at £40/hour</p>
+            <p class="border-t border-[#dbe4e2] pt-5 leading-7 text-[#5f6f73]">
+              This is an initial guide only. A final quote will be provided after
+              discussing your requirements, content, timescale, and technical needs.
+            </p>
+          </aside>
+        </div>
+
+        <section class={`${panelClass} mt-6`} aria-labelledby="features-title">
+          <div class="mb-6">
+            <p class={eyebrowClass}>Step 2</p>
+            <h2 id="features-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+              Choose optional features
+            </h2>
+          </div>
+
+          <div class="grid gap-3.5 md:grid-cols-2">
+            {
+              featureOptions.map((feature) => (
+                <div class="grid min-h-36 gap-3.5 border border-[#dbe4e2] bg-white p-4">
+                  <label class="grid cursor-pointer grid-cols-[22px_1fr] items-start gap-3">
+                    <input
+                      class="mt-0.5 h-5 min-h-5 w-5 accent-teal-700"
+                      type="checkbox"
+                      name="features"
+                      value={feature.label}
+                      data-feature
+                      data-id={feature.id}
+                      data-min={feature.min}
+                      data-max={feature.max}
+                    />
+                    <span>
+                      <strong class="mb-1.5 block">{feature.label}</strong>
+                      <small class="block font-semibold leading-6 text-[#5f6f73]">
+                        {feature.hint} Estimate: {feature.min}-{feature.max} hour{feature.max === 1 ? "" : "s"}
+                        {feature.unit ? ` ${feature.unit}` : ""}
+                      </small>
+                    </span>
+                  </label>
+
+                  {
+                    feature.quantity && (
+                      <label class={`${labelClass} ml-8 max-w-44`}>
+                        Pages
+                        <input class={inputClass} type="number" name="extra_pages_quantity" min="1" value="1" data-quantity-for={feature.id} />
+                      </label>
+                    )
+                  }
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class={`${panelClass} mt-6`} aria-labelledby="style-title">
+          <div class="mb-6">
+            <p class={eyebrowClass}>Step 3</p>
+            <h2 id="style-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+              Style preferences
+            </h2>
+          </div>
+
+          <fieldset class="mb-5 grid gap-2">
+            <legend class="font-extrabold">Colour direction</legend>
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {
+                colourOptions.map((option) => (
+                  <label class="grid min-h-24 cursor-pointer gap-2 border border-[#dbe4e2] bg-white p-3 font-extrabold">
+                    <input
+                      class="peer sr-only"
+                      type="radio"
+                      name="colour_scheme"
+                      value={option.value}
+                      checked={option.checked}
+                    />
+                    <span class={`${option.swatch} block h-9 rounded-md border border-[#101820]/10 peer-checked:ring-2 peer-checked:ring-teal-700 peer-checked:ring-offset-2`}></span>
+                    {option.label}
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class={labelClass}>
+              Custom colours
+              <input class={inputClass} type="text" name="custom_colours" placeholder="e.g. navy, cream, soft green" />
+            </label>
+
+            <label class={labelClass}>
+              Preferred style
+              <select class={inputClass} name="preferred_style">
+                <option>Clean and modern</option>
+                <option>Friendly and approachable</option>
+                <option>Premium and polished</option>
+                <option>Bold and energetic</option>
+                <option>Minimal and calm</option>
+              </select>
+            </label>
+          </div>
+
+          <label class={`${labelClass} mt-4`}>
+            Logo upload
+            <input class={inputClass} type="file" name="logo" accept=".jpg,.jpeg,.png,.webp,.svg,.pdf" />
+            <small class="font-semibold leading-6 text-[#5f6f73]">
+              Upload a logo if you already have one. File upload support depends on your Formspree plan.
+            </small>
+          </label>
+        </section>
+
+        <section class="mt-6 flex items-center justify-between gap-6 border border-[#dbe4e2] border-l-[6px] border-l-orange-500 bg-white/90 p-6 shadow-[0_18px_44px_rgba(16,24,32,0.12)] max-sm:grid" aria-label="Submit estimate request">
+          <div>
+            <strong class="block text-xl">Ready to send your brief?</strong>
+            <p class="mt-1.5 leading-7 text-[#5f6f73]">
+              I'll review your answers and follow up with any questions before
+              confirming a final quote.
+            </p>
+          </div>
+          <button class="min-h-[52px] cursor-pointer rounded-md bg-[#101820] px-6 font-black text-white transition hover:bg-teal-700 max-sm:w-full" type="submit">
+            Send estimate request
+          </button>
+        </section>
+      </form>
+    </main>
+
+    <script>
+      const baseMin = 10;
+      const baseMax = 14;
+      const hourlyRate = 40;
+      const featureInputs = [...document.querySelectorAll("[data-feature]")];
+      const quantityInputs = [...document.querySelectorAll("[data-quantity-for]")];
+      const hourRange = document.querySelector("#hourRange");
+      const priceRange = document.querySelector("#priceRange");
+      const estimatedHoursField = document.querySelector("#estimatedHoursField");
+      const estimatedPriceField = document.querySelector("#estimatedPriceField");
+      const selectedFeaturesField = document.querySelector("#selectedFeaturesField");
+
+      function pounds(value) {
+        return new Intl.NumberFormat("en-GB", {
+          style: "currency",
+          currency: "GBP",
+          maximumFractionDigits: 0
+        }).format(value);
+      }
+
+      function calculateEstimate() {
+        let min = baseMin;
+        let max = baseMax;
+        const selected = [];
+
+        featureInputs.forEach((input) => {
+          if (!input.checked) return;
+
+          const quantityInput = document.querySelector(`[data-quantity-for="${input.dataset.id}"]`);
+          const quantity = quantityInput ? Math.max(1, Number(quantityInput.value) || 1) : 1;
+          const featureMin = Number(input.dataset.min) * quantity;
+          const featureMax = Number(input.dataset.max) * quantity;
+
+          min += featureMin;
+          max += featureMax;
+          selected.push(quantityInput ? `${input.value} (${quantity})` : input.value);
+        });
+
+        const hoursText = `${min}-${max}`;
+        const priceText = `${pounds(min * hourlyRate)}-${pounds(max * hourlyRate)}`;
+
+        hourRange.textContent = hoursText;
+        priceRange.textContent = priceText;
+        estimatedHoursField.value = hoursText;
+        estimatedPriceField.value = priceText;
+        selectedFeaturesField.value = selected.length ? selected.join(", ") : "Starter website only";
+      }
+
+      featureInputs.forEach((input) => input.addEventListener("change", calculateEstimate));
+      quantityInputs.forEach((input) => input.addEventListener("input", calculateEstimate));
+      calculateEstimate();
+    </script>
+  </body>
+</html>
