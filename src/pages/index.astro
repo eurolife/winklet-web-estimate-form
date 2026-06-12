@@ -216,7 +216,7 @@ const colourOptions = [
             </div>
           </section>
 
-          <aside class="sticky top-5 border border-[#dbe4e2] border-t-[6px] border-t-teal-700 bg-white/90 p-7 shadow-[0_18px_44px_rgba(16,24,32,0.12)] max-lg:static" aria-labelledby="estimate-title">
+          <aside class="sticky top-5 border border-[#dbe4e2] border-t-[6px] border-t-teal-700 bg-white/90 p-7 shadow-[0_18px_44px_rgba(16,24,32,0.12)] max-lg:static lg:col-start-2 lg:row-span-4 lg:row-start-1" aria-labelledby="estimate-title">
             <p class={eyebrowClass}>Live guide</p>
             <h2 id="estimate-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
               Estimated range
@@ -228,122 +228,122 @@ const colourOptions = [
               discussing your requirements, content, timescale, and technical needs.
             </p>
           </aside>
-        </div>
 
-        <section class={`${panelClass} mt-6`} aria-labelledby="features-title">
-          <div class="mb-6">
-            <p class={eyebrowClass}>Step 2</p>
-            <h2 id="features-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
-              Choose optional features
-            </h2>
-          </div>
+          <section class={`${panelClass} lg:col-start-1`} aria-labelledby="features-title">
+            <div class="mb-6">
+              <p class={eyebrowClass}>Step 2</p>
+              <h2 id="features-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+                Choose optional features
+              </h2>
+            </div>
 
-          <div class="grid gap-3.5 md:grid-cols-2">
-            {
-              featureOptions.map((feature) => (
-                <div class="grid min-h-36 gap-3.5 border border-[#dbe4e2] bg-white p-4">
-                  <label class="grid cursor-pointer grid-cols-[22px_1fr] items-start gap-3">
-                    <input
-                      class="mt-0.5 h-5 min-h-5 w-5 accent-teal-700"
-                      type="checkbox"
-                      name="features"
-                      value={feature.label}
-                      data-feature
-                      data-id={feature.id}
-                      data-min={feature.min}
-                      data-max={feature.max}
-                    />
-                    <span>
-                      <strong class="mb-1.5 block">{feature.label}</strong>
-                      <small class="block font-semibold leading-6 text-[#5f6f73]">
-                        {feature.hint} Estimate: {feature.min}-{feature.max} hour{feature.max === 1 ? "" : "s"}
-                        {feature.unit ? ` ${feature.unit}` : ""}
-                      </small>
-                    </span>
-                  </label>
-
-                  {
-                    feature.quantity && (
-                      <label class={`${labelClass} ml-8 max-w-44`}>
-                        Pages
-                        <input class={inputClass} type="number" name="extra_pages_quantity" min="1" value="1" data-quantity-for={feature.id} />
-                      </label>
-                    )
-                  }
-                </div>
-              ))
-            }
-          </div>
-        </section>
-
-        <section class={`${panelClass} mt-6`} aria-labelledby="style-title">
-          <div class="mb-6">
-            <p class={eyebrowClass}>Step 3</p>
-            <h2 id="style-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
-              Style preferences
-            </h2>
-          </div>
-
-          <fieldset class="mb-5 grid gap-2">
-            <legend class="font-extrabold">Colour direction</legend>
-            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid gap-3.5 md:grid-cols-2">
               {
-                colourOptions.map((option) => (
-                  <label class="grid min-h-24 cursor-pointer gap-2 border border-[#dbe4e2] bg-white p-3 font-extrabold">
-                    <input
-                      class="peer sr-only"
-                      type="radio"
-                      name="colour_scheme"
-                      value={option.value}
-                      checked={option.checked}
-                    />
-                    <span class={`${option.swatch} block h-9 rounded-md border border-[#101820]/10 peer-checked:ring-2 peer-checked:ring-teal-700 peer-checked:ring-offset-2`}></span>
-                    {option.label}
-                  </label>
+                featureOptions.map((feature) => (
+                  <div class="grid min-h-36 gap-3.5 border border-[#dbe4e2] bg-white p-4">
+                    <label class="grid cursor-pointer grid-cols-[22px_1fr] items-start gap-3">
+                      <input
+                        class="mt-0.5 h-5 min-h-5 w-5 accent-teal-700"
+                        type="checkbox"
+                        name="features"
+                        value={feature.label}
+                        data-feature
+                        data-id={feature.id}
+                        data-min={feature.min}
+                        data-max={feature.max}
+                      />
+                      <span>
+                        <strong class="mb-1.5 block">{feature.label}</strong>
+                        <small class="block font-semibold leading-6 text-[#5f6f73]">
+                          {feature.hint} Estimate: {feature.min}-{feature.max} hour{feature.max === 1 ? "" : "s"}
+                          {feature.unit ? ` ${feature.unit}` : ""}
+                        </small>
+                      </span>
+                    </label>
+
+                    {
+                      feature.quantity && (
+                        <label class={`${labelClass} ml-8 max-w-44`}>
+                          Pages
+                          <input class={inputClass} type="number" name="extra_pages_quantity" min="1" value="1" data-quantity-for={feature.id} />
+                        </label>
+                      )
+                    }
+                  </div>
                 ))
               }
             </div>
-          </fieldset>
+          </section>
 
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class={labelClass}>
-              Custom colours
-              <input class={inputClass} type="text" name="custom_colours" placeholder="e.g. navy, cream, soft green" />
+          <section class={`${panelClass} lg:col-start-1`} aria-labelledby="style-title">
+            <div class="mb-6">
+              <p class={eyebrowClass}>Step 3</p>
+              <h2 id="style-title" class="text-[clamp(1.55rem,2.3vw,2.35rem)] font-extrabold leading-tight tracking-normal">
+                Style preferences
+              </h2>
+            </div>
+
+            <fieldset class="mb-5 grid gap-2">
+              <legend class="font-extrabold">Colour direction</legend>
+              <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {
+                  colourOptions.map((option) => (
+                    <label class="grid min-h-24 cursor-pointer gap-2 border border-[#dbe4e2] bg-white p-3 font-extrabold">
+                      <input
+                        class="peer sr-only"
+                        type="radio"
+                        name="colour_scheme"
+                        value={option.value}
+                        checked={option.checked}
+                      />
+                      <span class={`${option.swatch} block h-9 rounded-md border border-[#101820]/10 peer-checked:ring-2 peer-checked:ring-teal-700 peer-checked:ring-offset-2`}></span>
+                      {option.label}
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class={labelClass}>
+                Custom colours
+                <input class={inputClass} type="text" name="custom_colours" placeholder="e.g. navy, cream, soft green" />
+              </label>
+
+              <label class={labelClass}>
+                Preferred style
+                <select class={inputClass} name="preferred_style">
+                  <option>Clean and modern</option>
+                  <option>Friendly and approachable</option>
+                  <option>Premium and polished</option>
+                  <option>Bold and energetic</option>
+                  <option>Minimal and calm</option>
+                </select>
+              </label>
+            </div>
+
+            <label class={`${labelClass} mt-4`}>
+              Logo upload
+              <input class={inputClass} type="file" name="logo" accept=".jpg,.jpeg,.png,.webp,.svg,.pdf" />
+              <small class="font-semibold leading-6 text-[#5f6f73]">
+                Upload a logo if you already have one. File upload support depends on your Formspree plan.
+              </small>
             </label>
+          </section>
 
-            <label class={labelClass}>
-              Preferred style
-              <select class={inputClass} name="preferred_style">
-                <option>Clean and modern</option>
-                <option>Friendly and approachable</option>
-                <option>Premium and polished</option>
-                <option>Bold and energetic</option>
-                <option>Minimal and calm</option>
-              </select>
-            </label>
-          </div>
-
-          <label class={`${labelClass} mt-4`}>
-            Logo upload
-            <input class={inputClass} type="file" name="logo" accept=".jpg,.jpeg,.png,.webp,.svg,.pdf" />
-            <small class="font-semibold leading-6 text-[#5f6f73]">
-              Upload a logo if you already have one. File upload support depends on your Formspree plan.
-            </small>
-          </label>
-        </section>
-
-        <section class="mt-6 flex items-center justify-between gap-6 border border-[#dbe4e2] border-l-[6px] border-l-orange-500 bg-white/90 p-6 shadow-[0_18px_44px_rgba(16,24,32,0.12)] max-sm:grid" aria-label="Submit estimate request">
-          <div>
-            <strong class="block text-xl">Ready to send your brief?</strong>
-            <p class="mt-1.5 leading-7 text-[#5f6f73]">
-              I'll review your answers and follow up with any questions before
-              confirming a final quote.
-            </p>
-          </div>
-          <button class="min-h-[52px] cursor-pointer rounded-md bg-[#101820] px-6 font-black text-white transition hover:bg-teal-700 max-sm:w-full" type="submit">
-            Send estimate request
-          </button>
-        </section>
+          <section class="flex items-center justify-between gap-6 border border-[#dbe4e2] border-l-[6px] border-l-orange-500 bg-white/90 p-6 shadow-[0_18px_44px_rgba(16,24,32,0.12)] max-sm:grid lg:col-start-1" aria-label="Submit estimate request">
+            <div>
+              <strong class="block text-xl">Ready to send your brief?</strong>
+              <p class="mt-1.5 leading-7 text-[#5f6f73]">
+                I'll review your answers and follow up with any questions before
+                confirming a final quote.
+              </p>
+            </div>
+            <button class="min-h-[52px] cursor-pointer rounded-md bg-[#101820] px-6 font-black text-white transition hover:bg-teal-700 max-sm:w-full" type="submit">
+              Send estimate request
+            </button>
+          </section>
+        </div>
       </form>
     </main>
 
